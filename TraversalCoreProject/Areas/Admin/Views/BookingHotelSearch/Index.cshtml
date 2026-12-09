@@ -1,0 +1,60 @@
+﻿@model IEnumerable<BookingHotelSearchViewModel.Result>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    int count = 0;
+    double score;
+}
+
+<h1>Booking Otel Rezervasyon Sayfası</h1>
+
+<h3>Arama Yapılan Şehir: Paris/Fransa</h3>
+
+
+<table class="table table-striped">
+    <tr>
+        <th>#</th>
+        <th>Otel Adı</th>
+        <th>Otel Puanı</th>
+        <th>Otel Değerlendirmesi</th>
+        <th>Detaylar</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        count++;
+        <tr>
+            <td>@count</td>
+            <td>@item.hotel_name</td>
+            @if (item.review_score.ToString() == "")
+            {
+                <td>0</td>
+            }
+            else
+            {
+                score = double.Parse(item.review_score.ToString()) / 10;
+                <td>@score</td>
+            }
+            @if (item.review_score.ToString() == "")
+            {
+                <td>Kötü</td>
+            }
+            else
+            {
+                if (item.review_score >= 0 && item.review_score <= 40)
+                {
+                    <td>İyi</td>
+                }
+                if (item.review_score > 40 && item.review_score <= 80)
+                {
+                    <td>Çok İyi</td>
+                }
+                if (item.review_score > 80)
+                {
+                    <td>Harika</td>
+                }
+            }
+            <td><a href="#" class="btn btn-outline-dark">Detaylar</a></td>
+        </tr>
+    }
+</table>

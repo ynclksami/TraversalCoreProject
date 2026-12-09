@@ -1,0 +1,6 @@
+@TraversalCoreApi_HostAddress = http://localhost:5229
+
+GET {{TraversalCoreApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

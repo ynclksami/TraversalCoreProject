@@ -1,0 +1,14 @@
+﻿
+@{
+    Layout = null;
+}
+<!doctype html>
+<html lang="en">
+@await Html.PartialAsync("/Areas/ShowCase/Views/LayoutPartial/_HeaderPartial.cshtml")
+<body>
+    @await Html.PartialAsync("/Areas/ShowCase/Views/LayoutPartial/_NavbarPartial.cshtml")
+    @RenderBody()
+    @await Html.PartialAsync("/Areas/ShowCase/Views/LayoutPartial/_FooterPartial.cshtml")
+    @await Html.PartialAsync("/Areas/ShowCase/Views/LayoutPartial/_ScriptsPartial.cshtml")
+</body>
+</html>
